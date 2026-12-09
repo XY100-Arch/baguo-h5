@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050403">
+<title>幻纹消消乐 · 青铜战魂 | 静物陈列馆 · 巴国遗踪</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/level2.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas"></canvas>
+
+  <div class="fx fx-vignette"></div>
+  <div class="fx fx-grain"></div>
+  <div class="fx fx-flicker"></div>
+  <div class="fx fx-red" id="redflash"></div>
+
+  <!-- 游玩 HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-item">
+      <span class="hud-label">存活值</span>
+      <span class="hud-value" id="survival-value">100</span>
+    </div>
+    <div class="hud-item hud-center">
+      <span class="hud-label">已消除</span>
+      <span class="hud-value" id="progress-value">0</span><span class="hud-unit">/ 12 组</span>
+    </div>
+    <div class="hud-item hud-right">
+      <span class="hud-label">剩余</span>
+      <span class="hud-value" id="steps-value">30</span><span class="hud-unit">步</span>
+    </div>
+  </div>
+  <div id="rule-strip" class="hidden">交换相邻两件器物凑成三连 · 消除躁动纹样 · 严禁消除柳叶铜剑</div>
+  <div id="toast" class="hidden"></div>
+  <div id="countdown" class="hidden"><span id="countdown-text">3</span></div>
+
+  <!-- 入口 -->
+  <section id="screen-intro" class="screen">
+    <p class="eyebrow">重庆巴人博物馆 · 规则怪谈</p>
+    <h1 class="game-title">幻 纹 消 消 乐</h1>
+    <p class="subtitle">青铜兵器展区 · 第二试炼</p>
+    <p class="flavor">展厅的灯又暗了一盏。<br>青铜器上的纹样开始游走——它们在找活人的气息。</p>
+    <button id="btn-enter" class="btn"><span>进 入 试 炼</span></button>
+    <p class="note">建议佩戴耳机 · 横屏体验</p>
+  </section>
+
+  <!-- 试炼规则 -->
+  <section id="screen-rules" class="screen hidden">
+    <div class="panel">
+      <div class="seal">忌</div>
+      <h2 class="panel-title">异象预警</h2>
+      <p class="rule-text">古战场魂灵复苏，狩猎纹样会锁定活人生息！展馆规则：<strong>不可唤醒青铜战魂</strong>。试炼任务：消除躁动的青铜纹样，压制幻象，<strong>严禁消除柳叶铜剑</strong>！</p>
+      <ul class="rule-list">
+        <li><span>试炼步数</span><span>30 步（每次交换消耗 1 步）</span></li>
+        <li><span>操作</span><span>交换相邻两件器物，凑成三连即消除</span></li>
+        <li><span>通关条件</span><span class="good">消除 12 组纹样 · 存活值 +20</span></li>
+        <li><span>致命陷阱</span><span class="bad">误消柳叶铜剑 · 存活值 -25</span></li>
+        <li><span>试炼判定</span><span class="bad">步数耗尽未达标即失败</span></li>
+      </ul>
+      <button id="btn-start" class="btn">我已明白 · 开始试炼</button>
+    </div>
+  </section>
+
+  <!-- 结算 -->
+  <section id="screen-result" class="screen hidden">
+    <div class="panel">
+      <h2 class="panel-title" id="result-title">试炼结束</h2>
+      <p id="result-flavor" class="flavor small"></p>
+      <ul class="rule-list">
+        <li><span>消除躁动纹样</span><span id="stat-groups">0 组</span></li>
+        <li><span>唤醒青铜战魂</span><span id="stat-swords">0 次</span></li>
+        <li><span>存活值变化</span><span id="stat-delta">±0</span></li>
+        <li class="survival-row"><span>当前存活值</span><span id="stat-survival">100</span></li>
+      </ul>
+      <button id="btn-retry" class="btn">再 试 一 次</button>
+      <button id="btn-home" class="btn ghost">返回展厅入口</button>
+    </div>
+  </section>
+</div>
+<script src="js/level2.js"></script>
+</body>
+</html>

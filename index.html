@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050403">
+<title>禁忌接物 · 船棺沉渊 | 静物陈列馆 · 巴国遗踪</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas"></canvas>
+
+  <div class="fx fx-vignette"></div>
+  <div class="fx fx-grain"></div>
+  <div class="fx fx-flicker"></div>
+  <div class="fx fx-red" id="redflash"></div>
+  <div id="ghost" class="hidden"></div>
+
+  <!-- 游玩 HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-item">
+      <span class="hud-label">存活值</span>
+      <span class="hud-value" id="survival-value">100</span>
+    </div>
+    <div class="hud-item hud-right">
+      <span class="hud-label">剩余</span>
+      <span class="hud-value" id="timer-value">30</span><span class="hud-unit">秒</span>
+    </div>
+  </div>
+  <div id="rule-strip" class="hidden">滑动屏幕移动拾取匣 · 接住门票碎片 · 严禁触碰麻绳与古木残片</div>
+  <div id="toast" class="hidden"></div>
+  <div id="countdown" class="hidden"><span id="countdown-text">3</span></div>
+
+  <!-- 入口 -->
+  <section id="screen-intro" class="screen">
+    <p class="eyebrow">重庆巴人博物馆 · 规则怪谈</p>
+    <h1 class="game-title">禁 忌 接 物</h1>
+    <p class="subtitle">船棺沉渊 · 第一试炼</p>
+    <p class="flavor">展厅的灯暗了一盏。<br>棺里传来水声——那不是幻觉。</p>
+    <button id="btn-enter" class="btn"><span>进 入 试 炼</span></button>
+    <p class="note">建议佩戴耳机 · 横屏体验</p>
+  </section>
+
+  <!-- 试炼规则 -->
+  <section id="screen-rules" class="screen hidden">
+    <div class="panel">
+      <div class="seal">忌</div>
+      <h2 class="panel-title">异象预警</h2>
+      <p class="rule-text">船棺为巴人远古葬具。展馆规则：<strong>严禁触碰船棺陪葬麻绳、古木残片</strong>，触碰者将被判定为归葬逝者，永久滞留馆内。</p>
+      <p class="rule-text">试炼任务：接住飘落的门票碎片（生机道具），全程躲避麻绳、古木残片。</p>
+      <ul class="rule-list">
+        <li><span>试炼时长</span><span>30 秒</span></li>
+        <li><span>操作</span><span>滑动屏幕，移动底部拾取匣</span></li>
+        <li><span>门票碎片</span><span class="good">存活值 +15</span></li>
+        <li><span>麻绳 / 古木残片</span><span class="bad">存活值 -20</span></li>
+        <li><span>试炼判定</span><span class="bad">存活值低于 60 即失败</span></li>
+      </ul>
+      <button id="btn-start" class="btn">我已明白 · 开始试炼</button>
+    </div>
+  </section>
+
+  <!-- 结算 -->
+  <section id="screen-result" class="screen hidden">
+    <div class="panel">
+      <h2 class="panel-title" id="result-title">试炼结束</h2>
+      <p id="result-flavor" class="flavor small"></p>
+      <ul class="rule-list">
+        <li><span>拾得门票碎片</span><span id="stat-catches">0 片</span></li>
+        <li><span>触碰葬仪遗物</span><span id="stat-hits">0 次</span></li>
+        <li><span>存活值变化</span><span id="stat-delta">±0</span></li>
+        <li class="survival-row"><span>当前存活值</span><span id="stat-survival">100</span></li>
+      </ul>
+      <button id="btn-retry" class="btn">再 试 一 次</button>
+      <button id="btn-home" class="btn ghost">返回展厅入口</button>
+    </div>
+  </section>
+</div>
+<script src="js/game.js"></script>
+</body>
+</html>
